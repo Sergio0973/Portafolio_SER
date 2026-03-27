@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-jjk-bg: #0D0D0D;
+  --color-jjk-blue: #6C63FF;
+  --color-jjk-purple: #8A2BE2;
+  --color-jjk-glow: rgba(138, 43, 226, 0.5);
+}
+
+@layer base {
+  body {
+    @apply bg-jjk-bg text-white font-sans selection:bg-jjk-purple selection:text-white antialiased;
+  }
+}
+
+@layer utilities {
+  .glow-blue {
+    filter: drop-shadow(0 0 3px rgba(108, 99, 255, 0.8));
+  }
+  .glow-purple {
+    filter: drop-shadow(0 0 3px rgba(138, 43, 226, 0.8));
+  }
+  .border-glow-purple {
+    box-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+    border: 1px solid rgba(138, 43, 226, 0.4);
+  }
+  .border-glow-blue {
+    box-shadow: 0 0 15px rgba(108, 99, 255, 0.2);
+    border: 1px solid rgba(108, 99, 255, 0.4);
+  }
+  .bg-cursed-gradient {
+    background: radial-gradient(circle at center, rgba(138, 43, 226, 0.08) 0%, transparent 70%);
+  }
+}
+
+@keyframes cursed-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-cursed-float {
+  animation: cursed-float 3s ease-in-out infinite;
+}
