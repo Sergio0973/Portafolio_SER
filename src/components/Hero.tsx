@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
 import { ArrowRight, Zap, Github, Linkedin } from 'lucide-react';
 import Perfil from '../image/Perfil.jpg';
+import { useLanguage } from '../LanguageContext';
 
 export default function Hero() {
+  const { t } = useLanguage();
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-20">
       {/* Background Energy Effect */}
@@ -16,17 +18,16 @@ export default function Hero() {
         >
           <div className="flex items-center gap-2 text-jjk-blue mb-4">
             <Zap className="w-5 h-5 glow-blue" />
-            <span className="uppercase tracking-widest text-sm font-bold glow-blue">Dominando el flujo de datos</span>
+            <span className="uppercase tracking-widest text-sm font-bold glow-blue">{t('hero.tagline')}</span>
           </div>
           
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight tracking-tight">
-            <span className="block text-white">Sergio Andres</span>
-            <span className="text-jjk-purple glow-purple">Serrano Rivero</span>
+            <span className="block text-white">{t('hero.name')}</span>
+            <span className="text-jjk-purple glow-purple">{t('hero.surname')}</span>
           </h1>
           
           <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-xl font-light leading-relaxed">
-            Desarrollador Backend especializado en sistemas robustos, escalables y automatización. 
-            Controlando la energía de los datos para crear soluciones de alto impacto.
+            {t('hero.description')}
           </p>
           
           <div className="flex flex-wrap gap-4 mb-8">
@@ -36,7 +37,7 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
               className="px-8 py-4 bg-jjk-purple text-white font-bold rounded-lg border-glow-purple flex items-center gap-2 shadow-lg shadow-jjk-purple/20 text-center"
             >
-              Ver Proyectos <ArrowRight className="w-5 h-5" />
+              {t('hero.viewWork')} <ArrowRight className="w-5 h-5" />
             </motion.a>
             <motion.a
               href="#contacto"
@@ -44,7 +45,7 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
               className="px-8 py-4 bg-transparent border-2 border-jjk-blue text-jjk-blue font-bold rounded-lg hover:bg-jjk-blue/10 transition-all duration-300 text-center"
             >
-              Contactar
+              {t('hero.contact')}
             </motion.a>
           </div>
 
@@ -107,7 +108,7 @@ export default function Hero() {
       
       {/* Quote at bottom */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 text-center opacity-30 italic">
-        "El poder no está en la fuerza, sino en el control del sistema"
+        "{t('hero.quote')}"
       </div>
     </section>
   );

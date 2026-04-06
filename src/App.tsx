@@ -9,17 +9,20 @@ import CursedCursor from './components/CursedCursor';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { useLanguage } from './LanguageContext';
+import LanguageToggle from './components/LanguageToggle';
 
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   const navLinks = [
-    { name: 'Inicio', href: '#' },
-    { name: 'Sobre Mí', href: '#sobre-mi' },
-    { name: 'Proyectos', href: '#proyectos' },
-    { name: 'Habilidades', href: '#habilidades' },
-    { name: 'Tecnologías', href: '#tecnologias' },
-    { name: 'Contacto', href: '#contacto' },
+    { name: t('nav.home'), href: '#' },
+    { name: t('nav.about'), href: '#sobre-mi' },
+    { name: t('nav.projects'), href: '#proyectos' },
+    { name: t('nav.skills'), href: '#habilidades' },
+    { name: t('nav.technologies'), href: '#tecnologias' },
+    { name: t('nav.contact'), href: '#contacto' },
   ];
 
   return (
@@ -38,25 +41,33 @@ export default function App() {
           </motion.div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest">
-            {navLinks.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href} 
-                className="hover:text-jjk-blue transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
+          <div className="hidden md:flex items-center gap-8">
+            <div className="flex gap-8 text-sm font-bold uppercase tracking-widest">
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name} 
+                  href={link.href} 
+                  className="hover:text-jjk-blue transition-colors"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+            
+            {/* Language Toggle Button */}
+            <LanguageToggle />
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button 
-            className="md:hidden text-white"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-          </button>
+          <div className="md:hidden flex items-center gap-4">
+            <LanguageToggle />
+            <button 
+              className="text-white"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu Overlay */}
@@ -79,6 +90,12 @@ export default function App() {
                     {link.name}
                   </a>
                 ))}
+                
+                {/* Mobile Language Toggle */}
+                <LanguageToggle
+                  className="w-full justify-center px-4 py-2 text-lg"
+                  onToggle={() => setIsMenuOpen(false)}
+                />
               </div>
             </motion.div>
           )}
@@ -109,8 +126,8 @@ export default function App() {
 
       <footer className="py-12 border-t border-gray-800 text-center text-gray-500 text-sm">
         <div className="container mx-auto px-6">
-          <p className="mb-4">© 2026 Sergio Andres Serrano Rivero. Todos los derechos reservados.</p>
-          <p className="italic text-xs">"El poder no está en la fuerza, sino en el control del sistema"</p>
+          <p className="mb-4">{t('footer.copyright')}</p>
+          <p className="italic text-xs">"{t('footer.phrase')}"</p>
         </div>
       </footer>
     </div>

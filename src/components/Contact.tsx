@@ -1,8 +1,11 @@
 import { motion } from 'motion/react';
 import { Mail, Phone, Send } from 'lucide-react';
 import Gojo4 from '../image/Gojo4.jpg';
+import { useLanguage } from '../LanguageContext';
 
 export default function Contact() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="contacto"
@@ -10,7 +13,6 @@ export default function Contact() {
       style={{ backgroundImage: `url(${Gojo4})` }}
     >
       <div className="absolute inset-0 bg-black/25" />
-      {/* Background Energy Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-jjk-purple/10 blur-[120px] rounded-full pointer-events-none" />
       
       <div className="container mx-auto max-w-6xl relative z-10">
@@ -20,13 +22,12 @@ export default function Contact() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Ritual de <span className="text-jjk-purple glow-purple">Contacto</span>
+            {t('contact.title').split(' ')[0]} <span className="text-jjk-purple glow-purple">{t('contact.title').split(' ')[1]}</span>
           </h2>
-          <p className="text-gray-400">¿Listo para invocar un nuevo proyecto? Envíame un mensaje.</p>
+          <p className="text-gray-400">{t('contact.subtitle')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -34,7 +35,7 @@ export default function Contact() {
             className="space-y-8"
           >
             <div className="bg-black/70 p-8 rounded-2xl border border-jjk-blue/60 shadow-2xl shadow-jjk-blue/30 backdrop-blur-md">
-              <h3 className="text-2xl font-bold mb-6 text-jjk-blue glow-blue">Información</h3>
+              <h3 className="text-2xl font-bold mb-6 text-jjk-blue glow-blue">{t('contact.infoHeading')}</h3>
               
               <div className="space-y-6">
                 <div className="flex items-center gap-4 group">
@@ -42,7 +43,7 @@ export default function Contact() {
                     <Mail className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">Email</p>
+                    <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{t('contact.email')}</p>
                     <p className="text-lg font-medium">sandres.0973@gmail.com</p>
                   </div>
                 </div>
@@ -52,7 +53,7 @@ export default function Contact() {
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">Teléfono</p>
+                    <p className="text-xs text-gray-500 uppercase tracking-widest font-bold">{t('contact.phone')}</p>
                     <p className="text-lg font-medium">+57 3172999470</p>
                   </div>
                 </div>
@@ -60,11 +61,10 @@ export default function Contact() {
             </div>
 
             <div className="p-8 border-l-4 border-jjk-purple bg-black/70 text-white italic shadow-2xl shadow-jjk-purple/20 backdrop-blur-md">
-              "El flujo de datos nunca se detiene, y mi respuesta tampoco lo hará."
+              "{t('contact.quote')}"
             </div>
           </motion.div>
 
-          {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -72,28 +72,28 @@ export default function Contact() {
           >
             <form className="bg-black/70 p-8 rounded-2xl border border-jjk-purple/60 shadow-2xl shadow-jjk-purple/30 backdrop-blur-md space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-bold uppercase tracking-widest text-gray-400">Nombre</label>
+                <label className="text-sm font-bold uppercase tracking-widest text-gray-400">{t('contact.name')}</label>
                 <input 
                   type="text" 
-                  placeholder="Tu nombre"
+                  placeholder={t('contact.placeholders.name')}
                   className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 focus:outline-none focus:border-jjk-purple transition-colors"
                 />
               </div>
               
               <div className="space-y-2">
-                <label className="text-sm font-bold uppercase tracking-widest text-gray-400">Email</label>
+                <label className="text-sm font-bold uppercase tracking-widest text-gray-400">{t('contact.email')}</label>
                 <input 
                   type="email" 
-                  placeholder="tu@email.com"
+                  placeholder={t('contact.placeholders.email')}
                   className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 focus:outline-none focus:border-jjk-purple transition-colors"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-bold uppercase tracking-widest text-gray-400">Mensaje</label>
+                <label className="text-sm font-bold uppercase tracking-widest text-gray-400">{t('contact.message')}</label>
                 <textarea 
                   rows={4}
-                  placeholder="Escribe tu conjuro..."
+                  placeholder={t('contact.placeholders.message')}
                   className="w-full bg-black/50 border border-gray-800 rounded-lg px-4 py-3 focus:outline-none focus:border-jjk-purple transition-colors resize-none"
                 ></textarea>
               </div>
@@ -103,7 +103,7 @@ export default function Contact() {
                 whileTap={{ scale: 0.98 }}
                 className="w-full py-4 bg-jjk-purple text-white font-bold rounded-lg border-glow-purple flex items-center justify-center gap-2 shadow-lg shadow-jjk-purple/20"
               >
-                Enviar Mensaje <Send className="w-5 h-5" />
+                {t('contact.submit')} <Send className="w-5 h-5" />
               </motion.button>
             </form>
           </motion.div>

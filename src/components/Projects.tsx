@@ -1,35 +1,40 @@
 import { motion } from 'motion/react';
 import { ExternalLink, Github, Database, Landmark, GraduationCap, Home } from 'lucide-react';
 import Gojo3 from '../image/Gojo3.jpg';
-
-const projects = [
-  {
-    title: "Sistema de Gestión de Cuentas Bancarias",
-    description: "Gestor en consola para administrar cuentas, depósitos, retiros, créditos y CDT. Manejo de historial de movimientos y persistencia en memoria con diccionarios.",
-    tech: ["Python", "Estructuras de Datos", "Consola"],
-    icon: <Landmark className="w-6 h-6" />,
-    link: "https://github.com/Sergio0973/SistemaBanco",
-    github: "https://github.com/Sergio0973"
-  },
-  {
-    title: "Making The Grade",
-    description: "MVP para el Ministerio de Educación que estandariza pruebas escolares a nivel nacional, asegurando trazabilidad y facilidad de calificación bajo arquitectura sólida.",
-    tech: ["Python", "Scrum", "Arquitectura de Software"],
-    icon: <GraduationCap className="w-6 h-6" />,
-    link: "https://github.com/Samuek2006/MakingTheGrade",
-    github: "https://github.com/Sergio0973"
-  },
-  {
-    title: "Proyecto LMS – Sistema de Gestión de Aprendizaje",
-    description: "Plataforma web LMS para gestionar cursos, docentes, administrativos y lecciones en una institución educativa. Desarrollado en JavaScript Vanilla (ES Modules) con componentización, enrutamiento dinámico, LocalStorage e interfaz adaptable.",
-    tech: ["JavaScript", "LMS", "LocalStorage"],
-    icon: <Home className="w-6 h-6" />,
-    link: "https://github.com/Sergio0973/Proyecto-LMS",
-    github: "https://github.com/Sergio0973"
-  }
-];
-
+import { useLanguage } from '../LanguageContext';
 export default function Projects() {
+  const { t, language } = useLanguage();
+  const projectTitleParts = t('projects.title').split(' ');
+  const projectTitleFirst = projectTitleParts.shift() || '';
+  const projectTitleRest = projectTitleParts.join(' ');
+
+  const projects = [
+    {
+      title: t('projects.projects.0.title'),
+      description: t('projects.projects.0.description'),
+      tech: [t('projects.projects.0.tech.0'), t('projects.projects.0.tech.1'), t('projects.projects.0.tech.2')],
+      icon: <Landmark className="w-6 h-6" />,
+      link: "https://github.com/Sergio0973/SistemaBanco",
+      github: "https://github.com/Sergio0973"
+    },
+    {
+      title: t('projects.projects.1.title'),
+      description: t('projects.projects.1.description'),
+      tech: [t('projects.projects.1.tech.0'), t('projects.projects.1.tech.1'), t('projects.projects.1.tech.2')],
+      icon: <GraduationCap className="w-6 h-6" />,
+      link: "https://github.com/Samuek2006/MakingTheGrade",
+      github: "https://github.com/Sergio0973"
+    },
+    {
+      title: t('projects.projects.2.title'),
+      description: t('projects.projects.2.description'),
+      tech: [t('projects.projects.2.tech.0'), t('projects.projects.2.tech.1'), t('projects.projects.2.tech.2')],
+      icon: <Home className="w-6 h-6" />,
+      link: "https://github.com/Sergio0973/Proyecto-LMS",
+      github: "https://github.com/Sergio0973"
+    }
+  ];
+
   return (
     <section
       className="relative py-24 px-6"
@@ -48,9 +53,9 @@ export default function Projects() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Expansión de <span className="text-jjk-purple glow-purple">Dominio</span>
+            {projectTitleFirst} <span className="text-jjk-purple glow-purple">{projectTitleRest}</span>
           </h2>
-          <p className="text-gray-400">Proyectos destacados donde el flujo de datos es ley.</p>
+          <p className="text-gray-400">{t('projects.subtitle')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -89,10 +94,10 @@ export default function Projects() {
               
               <div className="flex gap-4">
                 <a href={project.link} className="flex items-center gap-2 text-sm font-bold hover:text-jjk-purple transition-colors">
-                  <ExternalLink className="w-4 h-4" /> Demo
+                  <ExternalLink className="w-4 h-4" /> {t('projects.viewDemo')}
                 </a>
                 <a href={project.github} className="flex items-center gap-2 text-sm font-bold hover:text-jjk-blue transition-colors">
-                  <Github className="w-4 h-4" /> GitHub
+                  <Github className="w-4 h-4" /> {t('projects.viewCode')}
                 </a>
               </div>
             </motion.div>

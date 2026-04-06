@@ -1,14 +1,17 @@
 import { motion } from 'motion/react';
 import { Database, Cpu, ShieldCheck } from 'lucide-react';
 import Gojo1 from '../image/Gojo1.jpg';
-
-const skills = [
-  { name: "MySQL / Bases de Datos", level: 90, icon: <Database className="w-5 h-5" /> },
-  { name: "Desarrollo Backend", level: 85, icon: <Cpu className="w-5 h-5" /> },
-  { name: "Automatización", level: 80, icon: <ShieldCheck className="w-5 h-5" /> },
-];
+import { useLanguage } from '../LanguageContext'; 
 
 export default function Skills() {
+  const { t, language } = useLanguage();
+
+  const skills = [
+    { name: t('skills.skills.0.name'), level: 90, icon: <Database className="w-5 h-5" /> },
+    { name: t('skills.skills.1.name'), level: 85, icon: <Cpu className="w-5 h-5" /> },
+    { name: t('skills.skills.2.name'), level: 80, icon: <ShieldCheck className="w-5 h-5" /> },
+  ];
+
   return (
     <section className="relative py-24 px-6 overflow-hidden">
       {/* Background Image with Overlay */}
@@ -28,9 +31,9 @@ export default function Skills() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Técnicas <span className="text-jjk-blue glow-blue">Malditas</span>
+            {t('skills.title').split(' ')[0]} <span className="text-jjk-blue glow-blue">{t('skills.title').split(' ')[1]}</span>
           </h2>
-          <p className="text-gray-400">Nivel de maestría en el control de sistemas.</p>
+          <p className="text-gray-400">{t('skills.subtitle')}</p>
         </motion.div>
 
         <div className="space-y-10">

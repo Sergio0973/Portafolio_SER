@@ -1,14 +1,17 @@
 import { motion } from 'motion/react';
 import { Code2, Database, Terminal, Users, Target, Rocket } from 'lucide-react';
+import { useLanguage } from '../LanguageContext';
 
 export default function About() {
+  const { t } = useLanguage();
+
   const highlights = [
-    { icon: <Database className="w-5 h-5" />, text: "Diseño de bases de datos normalizadas y optimización de consultas." },
-    { icon: <Terminal className="w-5 h-5" />, text: "Automatización de procesos con enfoque en valor real." },
-    { icon: <Code2 className="w-5 h-5" />, text: "Dominio de JavaScript, C#, Spring Boot, MySQL y Python." },
-    { icon: <Users className="w-5 h-5" />, text: "Trabajo colaborativo y liderazgo de equipos técnicos." },
-    { icon: <Target className="w-5 h-5" />, text: "Orientado a resultados y calidad de código excepcional." },
-    { icon: <Rocket className="w-5 h-5" />, text: "En constante evolución hacia la Ingeniería de Sistemas." },
+    { icon: <Database className="w-5 h-5" />, text: t('about.highlights.0') },
+    { icon: <Terminal className="w-5 h-5" />, text: t('about.highlights.1') },
+    { icon: <Code2 className="w-5 h-5" />, text: t('about.highlights.2') },
+    { icon: <Users className="w-5 h-5" />, text: t('about.highlights.3') },
+    { icon: <Target className="w-5 h-5" />, text: t('about.highlights.4') },
+    { icon: <Rocket className="w-5 h-5" />, text: t('about.highlights.5') },
   ];
 
   return (
@@ -23,9 +26,9 @@ export default function About() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Perfil del <span className="text-jjk-blue glow-blue">Hechicero</span>
+            {t('about.title').split(' ')[0]} <span className="text-jjk-blue glow-blue">{t('about.title').split(' ')[1]}</span>
           </h2>
-          <p className="text-gray-400">Conoce la trayectoria y el código de Sergio Serrano.</p>
+          <p className="text-gray-400">{t('about.subtitle')}</p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -36,27 +39,27 @@ export default function About() {
             className="space-y-6"
           >
             <h3 className="text-3xl font-bold text-white leading-tight">
-              Tecnólogo en Sistemas con <span className="text-jjk-purple italic">+3 años de experiencia</span>
+              {t('about.heroTitle')}{' '}
+              <span className="text-jjk-purple italic">{t('about.heroHighlight')}</span>
             </h3>
             
             <div className="space-y-4 text-gray-400 text-lg leading-relaxed">
               <p>
-                Soy Sergio Andrés Serrano Rivero, enfocado principalmente en el desarrollo <span className="text-white font-medium">backend</span>, 
-                diseño de bases de datos y la automatización de procesos complejos.
+                {t('about.paragraph1.pre')}
+                <span className="text-white font-medium">{t('about.paragraph1.bold')}</span>
+                {t('about.paragraph1.post')}
               </p>
+              <p>{t('about.paragraph2')}</p>
               <p>
-                Me especializo en crear soluciones eficientes y escalables, dominando el arte del debugging 
-                y la normalización de datos para generar un impacto real en cada sistema que toco.
-              </p>
-              <p>
-                Mi enfoque es la <span className="text-white font-medium">calidad del código</span> y las buenas prácticas, 
-                siempre listo para asumir retos tecnológicos innovadores y liderar equipos hacia el éxito.
+                {t('about.paragraph3.pre')}
+                <span className="text-white font-medium">{t('about.paragraph3.bold')}</span>
+                {t('about.paragraph3.post')}
               </p>
             </div>
 
             <div className="pt-6 border-l-4 border-jjk-blue pl-6 bg-jjk-blue/5 py-4 rounded-r-lg">
               <p className="text-gray-300 italic">
-                "Mi objetivo es seguir creciendo como profesional, aportando soluciones innovadoras y de alto impacto en la ingeniería de sistemas."
+                "{t('about.quote')}"
               </p>
             </div>
           </motion.div>
