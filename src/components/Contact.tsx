@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { m } from 'motion/react';
-import { Mail, Phone, Send, Github, Linkedin, FileText, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Mail, Phone, Send, Github, Linkedin, FileText, CheckCircle2, AlertCircle, Loader2, Copy, Check, MessageCircle } from 'lucide-react';
 import Gojo4 from '../image/Gojo4.jpg';
 import { useLanguage } from '../LanguageContext';
 import { profile, cv } from '../data/profile';
@@ -17,6 +17,17 @@ export default function Contact() {
   const c = content.contact;
   const [form, setForm] = useState({ name: '', email: '', message: '', honey: '' });
   const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* si el navegador no permite clipboard, el enlace mailto sigue disponible */
+    }
+  };
 
   const subjectText = `${c.mailSubject}: ${form.name.trim() || 'Portafolio'}`;
   const bodyText = `${form.message.trim()}\n\nDe: ${form.name.trim()}\nCorreo: ${form.email.trim()}`;
@@ -87,9 +98,12 @@ export default function Contact() {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
   };
 
+  const whatsappHref = `${profile.whatsappBase}?text=${encodeURIComponent(c.whatsappMessage)}`;
+
   const resourceLinks = [
     { href: profile.github, label: 'GitHub', icon: Github },
     { href: profile.linkedin, label: 'LinkedIn', icon: Linkedin },
+    { href: whatsappHref, label: c.whatsapp, icon: MessageCircle },
     ...(cv.available
       ? [
           { href: cv.es, label: c.cvEs, icon: FileText },
@@ -132,9 +146,9 @@ export default function Contact() {
               <h3 className="text-2xl font-bold mb-6 text-jjk-blue glow-blue">{c.infoHeading}</h3>
 
               <ul className="space-y-6">
-                <li>
-                  <a href={`mailto:${profile.email}`} className="flex items-center gap-4 group">
-                    <span className="p-3 bg-jjk-blue/10 rounded-lg text-jjk-blue group-hover:bg-jjk-blue group-hover:text-white transition-colors">
+                <li className="flex items-center justify-between gap-3">
+                  <a href={`mailto:${profile.email}`} className="flex items-center gap-4 group min-w-0">
+                    <span className="p-3 bg-jjk-blue/10 rounded-lg text-jjk-blue group-hover:bg-jjk-blue group-hover:text-white transition-colors shrink-0">
                       <Mail className="w-6 h-6" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
@@ -144,6 +158,22 @@ export default function Contact() {
                       </span>
                     </span>
                   </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label={copied ? c.copied : c.copyEmail}
+                    title={copied ? c.copied : c.copyEmail}
+                    className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-gray-700 text-xs font-semibold text-gray-300 hover:border-jjk-blue hover:text-white transition-colors cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        <span className="text-emerald-400">{c.copied}</span>
+                      </>
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
                 </li>
 
                 <li>

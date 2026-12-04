@@ -58,6 +58,30 @@
     content-visibility: auto;
     contain-intrinsic-size: auto 720px;
   }
+  /* Brillo radial sutil que sigue al cursor usando variables CSS (sin re-renders) */
+  .spotlight-card {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+  }
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      260px circle at var(--mx) var(--my),
+      rgba(138, 43, 226, 0.16),
+      rgba(108, 99, 255, 0.06) 45%,
+      transparent 75%
+    );
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
 }
 
 @keyframes cursed-float {
@@ -65,8 +89,17 @@
   50% { transform: translateY(-10px); }
 }
 
+@keyframes orbital-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .animate-cursed-float {
   animation: cursed-float 3s ease-in-out infinite;
+}
+
+.animate-orbital-spin {
+  animation: orbital-spin 18s linear infinite;
 }
 
 /* Respeta la preferencia del sistema de reducir movimiento */

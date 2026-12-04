@@ -20,6 +20,8 @@ export interface ProjectContent {
   contribution?: string;
   value?: string;
   status?: string;
+  diagramTitle?: string;
+  diagramNodes?: string[];
   tags: string[];
 }
 
@@ -40,6 +42,7 @@ const es = {
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     mainNav: 'Navegación principal',
+    backToTop: 'Volver arriba',
   },
   nav: {
     home: 'Inicio',
@@ -51,9 +54,16 @@ const es = {
   },
   hero: {
     tagline: 'Dominando el flujo de datos',
+    availability: 'Disponible para oportunidades',
     name: 'Sergio Andres',
     surname: 'Serrano Rivero',
     role: 'Desarrollador Junior Full Stack',
+    specialties: [
+      'APIs REST y Arquitectura de Software',
+      'Gestión de Bases de Datos',
+      'Inteligencia Artificial y Automatización',
+      'Integración de Sistemas',
+    ],
     description:
       'Tecnólogo en Desarrollo Computacional. Construyo soluciones de software de extremo a extremo, desde bases de datos, APIs REST e integración de sistemas hasta interfaces web, incorporando inteligencia artificial y automatización para resolver problemas reales de negocio.',
     viewWork: 'Ver mi trabajo',
@@ -127,6 +137,12 @@ const es = {
     titleAccent: 'Expansión',
     subtitle: 'Proyectos donde aplico desarrollo de software, integración de sistemas e inteligencia artificial.',
     featuredLabel: 'Destacado',
+    filters: {
+      all: 'Todos',
+      featured: 'Destacados',
+      fullstack: 'Full Stack',
+      ai: 'IA y Automatización',
+    },
     viewCode: 'Ver Código',
     viewDemo: 'Ver Demo',
     privateRepo: 'Repositorio privado',
@@ -150,6 +166,8 @@ const es = {
         description:
           'Solución de software empresarial orientada a la funcionalidad, la integración de sistemas, la arquitectura de software y la calidad del producto.',
         contribution: 'Integrante del equipo de desarrollo del proyecto.',
+        diagramTitle: 'Enfoque técnico',
+        diagramNodes: ['Funcionalidad', 'Integración', 'Arquitectura', 'Calidad'],
         tags: ['Integración de sistemas', 'Arquitectura de software', 'Calidad de producto'],
       },
       {
@@ -172,6 +190,8 @@ const es = {
         value:
           'Centraliza la operación de la clínica en una plataforma modular basada en Clean Architecture, con seguridad por roles y documentación de la API en Swagger.',
         status: 'En evolución',
+        diagramTitle: 'Clean Architecture',
+        diagramNodes: ['Api (.NET)', 'Infrastructure (Oracle)', 'Application', 'Domain'],
         tags: ['.NET', 'C#', 'Oracle', 'Entity Framework', 'APIs REST', 'JWT', 'Docker', 'Swagger'],
       },
       {
@@ -190,6 +210,8 @@ const es = {
         ],
         value:
           'Permite que el equipo comercial dedique su tiempo a los prospectos con mayor potencial.',
+        diagramTitle: 'Flujo de automatización',
+        diagramNodes: ['Prospectos', 'Agente IA + RAG', 'n8n y APIs', 'Reuniones'],
         tags: ['n8n', 'Agentes de IA', 'RAG', 'APIs'],
       },
       {
@@ -281,6 +303,10 @@ const es = {
     mailSubject: 'Contacto desde el portafolio',
     cvEs: 'Hoja de vida (ES)',
     cvEn: 'Hoja de vida (EN)',
+    copyEmail: 'Copiar correo',
+    copied: '¡Copiado!',
+    whatsapp: 'WhatsApp',
+    whatsappMessage: 'Hola Sergio, vi tu portafolio y me gustaría conversar sobre una oportunidad.',
   },
   languageToggle: {
     toEnglish: 'Traducir a Inglés',
@@ -301,6 +327,7 @@ const en: Translation = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     mainNav: 'Main navigation',
+    backToTop: 'Back to top',
   },
   nav: {
     home: 'Home',
@@ -312,9 +339,16 @@ const en: Translation = {
   },
   hero: {
     tagline: 'Mastering data flow',
+    availability: 'Open to opportunities',
     name: 'Sergio Andres',
     surname: 'Serrano Rivero',
     role: 'Junior Full Stack Developer',
+    specialties: [
+      'REST APIs & Software Architecture',
+      'Database Management',
+      'Artificial Intelligence & Automation',
+      'Systems Integration',
+    ],
     description:
       'Computer Development Technologist. I build end-to-end software solutions, from databases, REST APIs, and systems integration to web interfaces, incorporating artificial intelligence and automation to solve real business problems.',
     viewWork: 'View my work',
@@ -388,6 +422,12 @@ const en: Translation = {
     titleAccent: 'Expansion',
     subtitle: 'Projects where I apply software development, systems integration and artificial intelligence.',
     featuredLabel: 'Featured',
+    filters: {
+      all: 'All',
+      featured: 'Featured',
+      fullstack: 'Full Stack',
+      ai: 'AI & Automation',
+    },
     viewCode: 'View Code',
     viewDemo: 'View Demo',
     privateRepo: 'Private repository',
@@ -411,6 +451,8 @@ const en: Translation = {
         description:
           'Enterprise software solution focused on functionality, systems integration, software architecture and product quality.',
         contribution: 'Member of the project development team.',
+        diagramTitle: 'Technical focus',
+        diagramNodes: ['Functionality', 'Integration', 'Architecture', 'Quality'],
         tags: ['Systems integration', 'Software architecture', 'Product quality'],
       },
       {
@@ -433,6 +475,8 @@ const en: Translation = {
         value:
           'Centralizes clinic operations in a modular platform based on Clean Architecture, with role-based security and API documentation in Swagger.',
         status: 'Ongoing',
+        diagramTitle: 'Clean Architecture',
+        diagramNodes: ['Api (.NET)', 'Infrastructure (Oracle)', 'Application', 'Domain'],
         tags: ['.NET', 'C#', 'Oracle', 'Entity Framework', 'REST APIs', 'JWT', 'Docker', 'Swagger'],
       },
       {
@@ -450,6 +494,8 @@ const en: Translation = {
           'Workflow orchestration with n8n.',
         ],
         value: 'Lets the sales team focus its time on the highest-potential prospects.',
+        diagramTitle: 'Automation flow',
+        diagramNodes: ['Leads', 'AI Agent + RAG', 'n8n & APIs', 'Meetings'],
         tags: ['n8n', 'AI Agents', 'RAG', 'APIs'],
       },
       {
@@ -540,6 +586,10 @@ const en: Translation = {
     mailSubject: 'Contact from portfolio',
     cvEs: 'Resume (ES)',
     cvEn: 'Resume (EN)',
+    copyEmail: 'Copy email',
+    copied: 'Copied!',
+    whatsapp: 'WhatsApp',
+    whatsappMessage: 'Hi Sergio, I saw your portfolio and would like to talk about an opportunity.',
   },
   languageToggle: {
     toEnglish: 'Switch to English',

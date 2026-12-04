@@ -7,6 +7,7 @@ export const profile = {
   email: 'sandres.0973@gmail.com',
   phone: '+57 3172999470',
   phoneHref: 'tel:+573172999470',
+  whatsappBase: 'https://wa.me/573172999470',
   github: 'https://github.com/Sergio0973',
   linkedin: 'https://www.linkedin.com/in/sergio-andres-s-b08b6911b/',
   /**

@@ -2,6 +2,7 @@ import { m } from 'motion/react';
 import { Code2, Database, Network, Layers, Bot, Users, GraduationCap } from 'lucide-react';
 import { useLanguage } from '../LanguageContext';
 import SectionHeading from './SectionHeading';
+import { handleSpotlightMove } from '../utils/spotlight';
 
 const highlightIcons = [Database, Network, Layers, Bot, Code2, Users];
 
@@ -68,8 +69,9 @@ export default function About() {
                 return (
                   <m.li
                     key={index}
+                    onPointerMove={handleSpotlightMove}
                     whileHover={{ y: -3, backgroundColor: 'rgba(138, 43, 226, 0.1)' }}
-                    className="h-full p-6 bg-gray-900/40 border border-gray-800 hover:border-jjk-purple/40 rounded-xl transition-colors duration-300 group"
+                    className="spotlight-card h-full p-6 bg-gray-900/40 border border-gray-800 hover:border-jjk-purple/40 rounded-xl transition-colors duration-300 group overflow-hidden"
                   >
                     <div className="text-jjk-purple mb-4 group-hover:glow-purple transition-all">
                       <Icon className="w-5 h-5" aria-hidden="true" />
