@@ -7,9 +7,8 @@ interface LanguageToggleProps {
 }
 
 /**
- * Single button that flips between Spanish and English UI copy.
- * Shows the current direction (ES → EN or EN → ES) so users know
- * exactly what will happen when they press it.
+ * Botón único que alterna entre Español e Inglés.
+ * Muestra la dirección (ES → EN o EN → ES) para indicar claramente la acción.
  */
 export default function LanguageToggle({ className, onToggle }: LanguageToggleProps) {
   const { language, toggleLanguage, t } = useLanguage();
@@ -27,19 +26,21 @@ export default function LanguageToggle({ className, onToggle }: LanguageTogglePr
 
   return (
     <button
+      type="button"
       onClick={handleClick}
       className={[
-        'flex items-center gap-2 px-3 py-1 bg-jjk-purple/20 hover:bg-jjk-purple/30',
-        'border border-jjk-purple/50 rounded-lg transition-colors text-sm font-bold',
+        'inline-flex items-center gap-2 px-3 py-1.5 bg-jjk-purple/20 hover:bg-jjk-purple/30',
+        'border border-jjk-purple/50 rounded-lg transition-colors text-sm font-bold cursor-pointer whitespace-nowrap shrink-0',
         'shadow-md shadow-jjk-purple/10',
-        className
+        className,
       ]
         .filter(Boolean)
         .join(' ')}
       aria-label={actionText}
+      title={actionText}
     >
-      <Languages className="w-4 h-4 shrink-0" />
-      <span className="hidden sm:inline">{actionText}</span>
+      <Languages className="w-4 h-4 shrink-0" aria-hidden="true" />
+      <span className="hidden lg:inline">{actionText}</span>
       <span className="font-mono text-xs sm:text-sm">{directionLabel}</span>
     </button>
   );

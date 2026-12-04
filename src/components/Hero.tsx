@@ -1,115 +1,143 @@
-import { motion } from 'motion/react';
-import { ArrowRight, Zap, Github, Linkedin } from 'lucide-react';
+import { m } from 'motion/react';
+import { ArrowRight, Zap, Github, Linkedin, Mail, FileText } from 'lucide-react';
 import Perfil from '../image/Perfil.jpg';
 import { useLanguage } from '../LanguageContext';
+import { profile, cv } from '../data/profile';
 
 export default function Hero() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const socials = [
+    { href: profile.github, label: 'GitHub', icon: Github, hover: '#6C63FF', external: true },
+    { href: profile.linkedin, label: 'LinkedIn', icon: Linkedin, hover: '#8A2BE2', external: true },
+    { href: `mailto:${profile.email}`, label: `Email: ${profile.email}`, icon: Mail, hover: '#6C63FF', external: false },
+  ];
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-20">
+    <section
+      id="inicio"
+      aria-label={t('nav.home')}
+      className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden px-6 pt-28 pb-12 md:pb-16"
+    >
       {/* Background Energy Effect */}
       <div className="absolute inset-0 bg-cursed-gradient pointer-events-none" />
-      
-      <div className="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center z-10">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+
+      <div className="container mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center z-10">
+        {/* Animación rápida sin ocultar el texto (opacity inicial 0.95) para un LCP inmediato */}
+        <m.div
+          initial={{ opacity: 0.95, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
         >
           <div className="flex items-center gap-2 text-jjk-blue mb-4">
-            <Zap className="w-5 h-5 glow-blue" />
+            <Zap className="w-5 h-5 glow-blue" aria-hidden="true" />
             <span className="uppercase tracking-widest text-sm font-bold glow-blue">{t('hero.tagline')}</span>
           </div>
-          
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 leading-tight tracking-tight">
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold mb-4 leading-[1.1] tracking-tight">
             <span className="block text-white">{t('hero.name')}</span>
             <span className="text-jjk-purple glow-purple">{t('hero.surname')}</span>
           </h1>
-          
-          <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-xl font-light leading-relaxed">
+
+          <p className="text-xl md:text-2xl font-semibold text-white/90 mb-5">{t('hero.role')}</p>
+
+          <p className="text-base md:text-lg text-gray-300/80 mb-8 max-w-xl font-normal leading-relaxed text-pretty">
             {t('hero.description')}
           </p>
-          
+
           <div className="flex flex-wrap gap-4 mb-8">
-            <motion.a
+            <m.a
               href="#proyectos"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-jjk-purple text-white font-bold rounded-lg border-glow-purple flex items-center gap-2 shadow-lg shadow-jjk-purple/20 text-center"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-7 py-3.5 bg-jjk-purple text-white font-bold rounded-lg border-glow-purple inline-flex items-center gap-2 shadow-lg shadow-jjk-purple/20"
             >
-              {t('hero.viewWork')} <ArrowRight className="w-5 h-5" />
-            </motion.a>
-            <motion.a
+              {t('hero.viewWork')} <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </m.a>
+            <m.a
               href="#contacto"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-transparent border-2 border-jjk-blue text-jjk-blue font-bold rounded-lg hover:bg-jjk-blue/10 transition-all duration-300 text-center"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-7 py-3.5 bg-transparent border-2 border-jjk-blue text-jjk-blue font-bold rounded-lg hover:bg-jjk-blue/10 transition-colors duration-300 inline-flex items-center"
             >
               {t('hero.contact')}
-            </motion.a>
+            </m.a>
+            {cv.available && (
+              <m.a
+                href={language === 'es' ? cv.es : cv.en}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                className="px-7 py-3.5 border-2 border-gray-700 text-gray-200 font-bold rounded-lg hover:border-jjk-purple hover:text-white transition-colors duration-300 inline-flex items-center gap-2"
+              >
+                <FileText className="w-5 h-5" aria-hidden="true" /> {t('hero.downloadCv')}
+              </m.a>
+            )}
           </div>
 
-          <div className="flex gap-6 items-center">
-            <motion.a
-              href="https://github.com/Sergio0973"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -5, color: '#6C63FF' }}
-              className="text-gray-400 transition-colors"
-            >
-              <Github className="w-8 h-8" />
-            </motion.a>
-            <motion.a
-              href="https://www.linkedin.com/in/sergio-andres-s-b08b6911b/"
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -5, color: '#8A2BE2' }}
-              className="text-gray-400 transition-colors"
-            >
-              <Linkedin className="w-8 h-8" />
-            </motion.a>
-          </div>
-        </motion.div>
+          <ul className="flex gap-5 items-center">
+            {socials.map(({ href, label, icon: Icon, hover, external }) => (
+              <li key={label}>
+                <m.a
+                  href={href}
+                  aria-label={label}
+                  title={label}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  whileHover={{ y: -4, color: hover }}
+                  className="block p-1 text-gray-400 transition-colors"
+                >
+                  <Icon className="w-7 h-7" aria-hidden="true" />
+                </m.a>
+              </li>
+            ))}
+          </ul>
+        </m.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1 }}
+        <m.div
+          initial={{ opacity: 0.95, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
           className="relative flex justify-center"
         >
-          <div className="relative w-64 h-64 md:w-80 md:h-80">
+          <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80">
             {/* Glow Rings */}
-            <div className="absolute inset-0 rounded-full border-4 border-jjk-purple animate-pulse blur-md" />
-            <div className="absolute inset-0 rounded-full border-2 border-jjk-blue animate-ping opacity-20" />
+            <div className="absolute inset-0 rounded-full border-4 border-jjk-purple animate-pulse blur-md" aria-hidden="true" />
+            <div className="absolute inset-0 rounded-full border-2 border-jjk-blue animate-ping opacity-20" aria-hidden="true" />
 
-            <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-jjk-purple z-10 shadow-2xl shadow-jjk-purple/40 transition-all duration-700 hover:scale-105">
+            <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-jjk-purple z-10 shadow-2xl shadow-jjk-purple/40 transition-transform duration-700 hover:scale-105">
               <img
                 src={Perfil}
-                alt="Sergio Serrano - Cursed Energy"
+                alt={t('hero.photoAlt')}
+                width={320}
+                height={320}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover object-center"
-                referrerPolicy="no-referrer"
               />
             </div>
-            
+
             {/* Floating Energy Particles */}
-            <motion.div
+            <m.div
+              aria-hidden="true"
               animate={{ y: [0, -20, 0], opacity: [0, 1, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
               className="absolute -top-10 left-1/2 w-4 h-4 bg-jjk-blue rounded-full blur-sm"
             />
-            <motion.div
+            <m.div
+              aria-hidden="true"
               animate={{ y: [0, -30, 0], opacity: [0, 0.8, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
               className="absolute top-20 -right-10 w-3 h-3 bg-jjk-purple rounded-full blur-sm"
             />
           </div>
-        </motion.div>
+        </m.div>
       </div>
-      
-      {/* Quote at bottom */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 text-center opacity-30 italic">
+
+      {/* Quote: fluye con el contenido para no superponerse en pantallas pequeñas */}
+      <p className="relative z-10 mt-14 md:mt-16 text-center text-sm md:text-base text-gray-400/70 italic px-4">
         "{t('hero.quote')}"
-      </div>
+      </p>
     </section>
   );
 }

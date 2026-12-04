@@ -1,8 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
+
+/* Las fuentes (Outfit y JetBrains Mono) se cargan desde index.html con preconnect
+   para evitar la cadena de peticiones bloqueante de @import dentro del CSS. */
 
 @theme {
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-jjk-bg: #0D0D0D;
   --color-jjk-blue: #6C63FF;
   --color-jjk-purple: #8A2BE2;
@@ -10,8 +13,26 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Compensa la barra de navegación fija al saltar a una sección */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply bg-jjk-bg text-white font-sans selection:bg-jjk-purple selection:text-white antialiased;
+  }
+
+  /* Foco visible y consistente para navegación con teclado */
+  :focus-visible {
+    outline: 2px solid var(--color-jjk-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  img {
+    max-width: 100%;
   }
 }
 
@@ -33,6 +54,10 @@
   .bg-cursed-gradient {
     background: radial-gradient(circle at center, rgba(138, 43, 226, 0.08) 0%, transparent 70%);
   }
+  .section-lazy {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
 }
 
 @keyframes cursed-float {
@@ -42,4 +67,18 @@
 
 .animate-cursed-float {
   animation: cursed-float 3s ease-in-out infinite;
+}
+
+/* Respeta la preferencia del sistema de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

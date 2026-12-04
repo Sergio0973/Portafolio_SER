@@ -1,64 +1,92 @@
-import { motion } from 'motion/react';
-import { Database, Cpu, ShieldCheck } from 'lucide-react';
+import { m } from 'motion/react';
+import {
+  Code2, Layers, Database, Network, Webhook, BrainCircuit, Workflow,
+  Lightbulb, Puzzle, MessageSquare, Users, ShieldCheck, RefreshCw, BookOpen,
+} from 'lucide-react';
 import Gojo1 from '../image/Gojo1.jpg';
-import { useLanguage } from '../LanguageContext'; 
+import { useLanguage } from '../LanguageContext';
+import SectionHeading from './SectionHeading';
+
+const areaIcons = [Code2, Layers, Database, Network, Webhook, BrainCircuit, Workflow];
+const softIcons = [Lightbulb, Puzzle, MessageSquare, Users, ShieldCheck, RefreshCw, BookOpen];
 
 export default function Skills() {
-  const { t, language } = useLanguage();
-
-  const skills = [
-    { name: t('skills.skills.0.name'), level: 90, icon: <Database className="w-5 h-5" /> },
-    { name: t('skills.skills.1.name'), level: 85, icon: <Cpu className="w-5 h-5" /> },
-    { name: t('skills.skills.2.name'), level: 80, icon: <ShieldCheck className="w-5 h-5" /> },
-  ];
+  const { content } = useLanguage();
+  const { skills } = content;
 
   return (
-    <section className="relative py-24 px-6 overflow-hidden">
+    <section id="habilidades" aria-labelledby="habilidades-title" className="section-lazy relative py-24 px-6 overflow-hidden">
       {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={Gojo1} 
-          alt="Domain Expansion" 
+      <div className="absolute inset-0 z-0" aria-hidden="true">
+        <img
+          src={Gojo1}
+          alt=""
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover opacity-55 blur-[1px] scale-105"
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/55" />
       </div>
 
-      <div className="container mx-auto max-w-4xl relative z-10">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            {t('skills.title').split(' ')[0]} <span className="text-jjk-blue glow-blue">{t('skills.title').split(' ')[1]}</span>
-          </h2>
-          <p className="text-gray-400">{t('skills.subtitle')}</p>
-        </motion.div>
+      <div className="container mx-auto max-w-5xl relative z-10">
+        <SectionHeading
+          id="habilidades-title"
+          start={skills.titleStart}
+          accent={skills.titleAccent}
+          subtitle={skills.subtitle}
+          accentColor="blue"
+        />
 
-        <div className="space-y-10">
-          {skills.map((skill, index) => (
-            <div key={index} className="space-y-4">
-              <div className="flex justify-between items-center">
-                <div className="flex items-center gap-3">
-                  <span className="text-jjk-blue">{skill.icon}</span>
-                  <span className="font-bold tracking-wide uppercase text-sm">{skill.name}</span>
-                </div>
-                <span className="font-mono text-jjk-purple">{skill.level}%</span>
-              </div>
-              
-              <div className="h-4 bg-gray-900 rounded-full overflow-hidden border border-gray-800">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${skill.level}%` }}
-                  transition={{ duration: 1.5, ease: "easeOut" }}
-                  className="h-full bg-gradient-to-r from-jjk-blue to-jjk-purple relative"
-                >
-                  <div className="absolute inset-0 bg-white/20 animate-pulse" />
-                </motion.div>
-              </div>
-            </div>
-          ))}
+        <div className="space-y-14">
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-jjk-blue mb-5 text-center md:text-left">
+              {skills.areasHeading}
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {skills.areas.map((area, index) => {
+                const Icon = areaIcons[index] ?? Code2;
+                return (
+                  <m.li
+                    key={area}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.05 }}
+                    className="flex items-center gap-4 p-5 bg-black/60 border border-gray-800 hover:border-jjk-blue/60 rounded-xl backdrop-blur-md transition-colors duration-300 group"
+                  >
+                    <span className="p-2.5 rounded-lg bg-jjk-blue/15 text-jjk-blue group-hover:glow-blue transition-all">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-bold tracking-wide uppercase text-sm">{area}</span>
+                  </m.li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-jjk-purple mb-5 text-center md:text-left">
+              {skills.softHeading}
+            </h3>
+            <ul className="flex flex-wrap justify-center md:justify-start gap-3">
+              {skills.soft.map((item, index) => {
+                const Icon = softIcons[index] ?? Lightbulb;
+                return (
+                  <m.li
+                    key={item}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.04 }}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-black/60 border border-jjk-purple/40 rounded-full text-sm font-medium text-gray-100 backdrop-blur-md hover:bg-jjk-purple/20 transition-colors duration-300"
+                  >
+                    <Icon className="w-4 h-4 text-jjk-purple" aria-hidden="true" />
+                    {item}
+                  </m.li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
